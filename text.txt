@@ -1,0 +1,114 @@
+Installazione:
+              - React: npm install -D vite
+              - Node
+              - Tailwind css: npm install -D tailwindcss postcss autoprefixer
+              - React Developer tool
+              - React Redux: npm install @reduxjs/toolkit react-redux
+              - Deployment di Applicazioni React
+
+I componenti servono per "semplificarci la vita" scrivere le cose una volta,
+moltiplicarle in base alla necessità e ha volte le passiamo a personalizzarle.
+
+I componenti sono delle funzioni che vengono generate ed restituiscono un HTML
+da mandare a schermo.
+
+React ci mette a disposizione i FRAMMENTI e sono dei TAG VUOTI <>, </>
+Qesti tipo di tag (<>, </>) vengono riconosciuti come "TAG DI ELEMENTO"
+cioè, essendo vuoti non vengono renderizzati dall'HTML, mentre un <div>, 
+un <ul> o un <li> e così via, verrebbero effettivamente renderizzati.
+
+Nel codice troveremo due tipi di parentesi graffe {}.
+Le parentesi graffe blu servono per scrivere il codice in javascript mentre
+le parentesi graffe gialle indicano un oggetto.
+
+(Con alt96 fai questo tipo di segno: `)
+
+{/*<div className={`box rouded ${x < 10? "rotated" : ""}`}>x è {x}</div>*/}
+Questo className era una semplice stringa è stata trasformata in una espressione jsx,
+dopo di che abbiamo detto questo è un template literal.
+Quindi in questa className avremmo sia delle stringhe ma avremo anche dell'espressioni javascript,
+di conseguenza, cosa fa? All'interno del template literal, a sua volta all'interno l'espressione in javascrip 
+ci sara se x è minore di 10 manderà a schermo la stringa "rotated" altrimenti 
+se x è maggiore di 10 manderà a schermo una stringa vuota.
+
+
+In alternativa, puoi anche clonare il repository vite sul tuo computer locale e poi compilarlo e collegarlo tu stesso ( è richiesto pnpm ):
+git clone https://github.com/vitejs/vite.git
+cd vite
+pnpm install
+cd packages/vite
+pnpm run build
+pnpm link --global # use your preferred package manager for this step
+
+
+Gli attributi sono dell' HTML metre i props sono delle proprietà personalizzate da noi, cioè degli oggetti.
+
+I tre puntini di sospensione (...) indicano l'ho spread operator
+
+Lift the state App significa "alzare lo stato l'App"
+
+Gli hooks sono gli ami a cui facciamo presa per utilizzare altre funzionalità di React oltre la semplice renderizzazione a schermo
+
+const [data, setData] = useState([]);
+  useEffect(() => {
+    //localStorage.setItem("count", count.toString());
+    //document.title = `Conteggio: ${count}`;
+    //console.log("Ciao sono un useEffect");
+    fetch("https://jsonplaceholder.typicode.com/posts/1", {
+      method: 'DELETE',
+    })
+      .then((response) => response.status).catch 
+      .then((data) => {
+        setData(data);
+        console.log(data);
+      });
+  }, [count]);
+
+const [data, setData] = useState([]);
+  useEffect(() => {
+    //localStorage.setItem("count", count.toString());
+    //document.title = `Conteggio: ${count}`;
+    //console.log("Ciao sono un useEffect");
+    fetch("https://jsonplaceholder.typicode.com/posts", {
+      method: 'POST',
+      body: JSON.stringify({}),
+      headers:{
+        "Content-type" : "application/json; charset=UTF-8",
+      }
+    })
+      .then((response) => response.json()).catch 
+      .then((data) => {
+        setData(data);
+        console.log(data);
+      });
+  }, [count]);
+
+const [data, setData] = useState([]);
+  useEffect(() => {
+    //localStorage.setItem("count", count.toString());
+    //document.title = `Conteggio: ${count}`;
+    //console.log("Ciao sono un useEffect");
+    fetch(`https://jsonplaceholder.typicode.com/posts/${idutente}`, {
+      method: 'PUT',
+      // PUT e PATCH vanno a modificare uno user o un post specifico
+      body: JSON.stringify({}),
+      headers:{
+        "Content-type" : "application/json; charset=UTF-8",
+      }
+    })
+      .then((response) => response.json()).catch 
+      .then((data) => {
+        setData(data);
+        console.log(data);
+      });
+  }, [count]
+        /* 
+        / [] se lasciato vuoto viene eseguito solo al caricamento
+        / mentre se si aggiungono delle dependences viene fatta
+        / la chiamata ogni volta che viene modificato qualcosa
+        / altrimenti se non si mette nulla viene eseguito ogni 
+        / volta che c'e un aggiornamento
+        */
+);
+
+comando hots: npm run dev -- --host
